@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для тебя ♥</title>
+<meta name="theme-color" content="#FFF3F6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+  </symbol>
+</svg>
+
+<!-- полоса прогресса -->
+<div class="progress" aria-hidden="true"><span class="progress__bar"><svg class="progress__heart"><use href="#heart"/></svg></span></div>
+
+<!-- фон: летающие сердечки -->
+<div class="sky" aria-hidden="true"></div>
+
+<!-- ===== Обложка ===== -->
+<header class="hero">
+  <p class="eyebrow">Для тебя<span class="her-wrap">, <span class="her-name"></span></span></p>
+
+  <div class="mascot" aria-hidden="true">
+    <svg viewBox="0 0 120 110">
+      <path class="mascot__body" d="M60 104 C 36 88, 6 68, 6 40 C 6 22, 20 9, 36 9 C 46 9, 55 15, 60 24 C 65 15, 74 9, 84 9 C 100 9, 114 22, 114 40 C 114 68, 84 88, 60 104 Z"/>
+      <ellipse class="mascot__gloss" cx="28" cy="32" rx="8" ry="4.5" transform="rotate(-35 28 32)"/>
+      <ellipse class="mascot__blush" cx="31" cy="62" rx="6.5" ry="3.5"/>
+      <ellipse class="mascot__blush" cx="89" cy="62" rx="6.5" ry="3.5"/>
+      <g class="mascot__eyes">
+        <g class="mascot__pupils">
+          <ellipse cx="44" cy="50" rx="4.5" ry="6.5"/>
+          <ellipse cx="76" cy="50" rx="4.5" ry="6.5"/>
+          <circle class="mascot__shine" cx="46" cy="47" r="1.7"/>
+          <circle class="mascot__shine" cx="78" cy="47" r="1.7"/>
+        </g>
+      </g>
+      <path class="mascot__mouth" d="M51 63 Q60 72 69 63"/>
+    </svg>
+  </div>
+
+  <h1 class="hero__title">
+    <span class="w" style="--i:0">Насколько</span>
+    <span class="w mark" style="--i:1">сильно<svg viewBox="0 0 200 20" aria-hidden="true"><path d="M3 14 Q 50 4 100 12 T 197 9"/></svg></span>
+    <span class="w" style="--i:2">я</span>
+    <span class="w" style="--i:3">тебя</span>
+    <span class="w" style="--i:4">люблю?</span>
+  </h1>
+
+  <p class="hero__sub">Ты спрашивала. Я долго думал, как объяснить, — и сделал этот сайт. Листай вниз: я попробую посчитать.</p>
+  <a class="btn" href="#attempt-1">Давай считать ↓</a>
+</header>
+
+<!-- бегущая строка -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span class="ticker__group">
+      <i>больше, чем кофе по утрам</i><svg><use href="#heart"/></svg>
+      <i>больше, чем звёзд на небе</i><svg><use href="#heart"/></svg>
+      <i>больше, чем лего-котиков на полке</i><svg><use href="#heart"/></svg>
+      <i>больше, чем игрушек из автомата</i><svg><use href="#heart"/></svg>
+      <i>больше, чем вчера</i><svg><use href="#heart"/></svg>
+      <i>меньше, чем завтра</i><svg><use href="#heart"/></svg>
+    </span>
+    <span class="ticker__group">
+      <i>больше, чем кофе по утрам</i><svg><use href="#heart"/></svg>
+      <i>больше, чем звёзд на небе</i><svg><use href="#heart"/></svg>
+      <i>больше, чем лего-котиков на полке</i><svg><use href="#heart"/></svg>
+      <i>больше, чем игрушек из автомата</i><svg><use href="#heart"/></svg>
+      <i>больше, чем вчера</i><svg><use href="#heart"/></svg>
+      <i>меньше, чем завтра</i><svg><use href="#heart"/></svg>
+    </span>
+  </div>
+</div>
+
+<main>
+
+<!-- ===== Попытка 1: цифры ===== -->
+<section class="attempt" id="attempt-1">
+  <header class="attempt__head" data-reveal>
+    <span class="attempt__num">Попытка №1</span>
+    <h2>Посчитать в цифрах</h2>
+    <p>Мы вместе уже…</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat" data-reveal style="--i:0;--tint:var(--rose-soft)"><b data-count="days">0</b><span>дней</span></div>
+    <div class="stat" data-reveal style="--i:1;--tint:var(--peach)"><b data-count="hours">0</b><span>часов</span></div>
+    <div class="stat" data-reveal style="--i:2;--tint:var(--lav)"><b data-count="minutes">0</b><span>минут</span></div>
+    <div class="stat" data-reveal style="--i:3;--tint:var(--mint)"><b data-count="seconds">0</b><span>секунд</span></div>
+  </div>
+
+  <p class="milestone" id="milestone" data-reveal></p>
+
+  <div class="verdict" data-reveal>
+    <p>Каждую из этих секунд — да, и прямо сейчас, пока ты читаешь, — я люблю тебя. Цифры растут. Но всё равно не сходится: их слишком мало.</p>
+  </div>
+  <div class="verdict"><span class="stamp" data-reveal>Мало</span></div>
+</section>
+
+<!-- ===== Попытка 2: причины ===== -->
+<section class="attempt" id="attempt-2">
+  <header class="attempt__head" data-reveal>
+    <span class="attempt__num">Попытка №2</span>
+    <h2>Перечислить причины</h2>
+    <p>Начал писать список. Быстро понял, что он не закончится. Вот первые попавшиеся.</p>
+  </header>
+
+  <div class="notes">
+    <div class="note" data-reveal style="--i:0;--rot:-2deg;--paper:var(--butter);--tape:rgba(201,182,245,.8)">Как ты смеёшься. Я начинаю смеяться, даже если не понял шутку.</div>
+    <div class="note" data-reveal style="--i:1;--rot:1.5deg;--paper:#EAE2FF;--tape:rgba(255,184,107,.8)">Как ты засыпаешь на середине фильма, а потом уверяешь, что всё видела.</div>
+    <div class="note" data-reveal style="--i:2;--rot:-1deg;--paper:#DDF7EA;--tape:rgba(255,92,138,.6)">Твоё «я не голодная» — и потом половина моей порции.</div>
+    <div class="note" data-reveal style="--i:3;--rot:2deg;--paper:#FFE3EC;--tape:rgba(191,227,255,.9)">Как ты обнимаешь. Тут объяснять нечего.</div>
+    <div class="note" data-reveal style="--i:4;--rot:-1.5deg;--paper:#E0F1FF;--tape:rgba(255,239,168,.95)">С тобой не скучно даже молчать.</div>
+    <div class="note" data-reveal style="--i:5;--rot:1deg;--paper:#FFE9D6;--tape:rgba(191,240,216,.95)">Ты веришь в меня, когда я сам не очень.</div>
+    <div class="note note--last" data-reveal style="--i:6;--rot:1.5deg;--paper:var(--ink);--tape:rgba(255,255,255,.7)">Просто ты. Вот и вся причина.</div>
+  </div>
+
+  <div class="verdict" data-reveal>
+    <p>Список остановил на седьмой. Не потому что закончились — просто сайт не резиновый.</p>
+  </div>
+  <div class="verdict"><span class="stamp" data-reveal>Не хватит</span></div>
+</section>
+
+<!-- ===== Попытка 3: фотографии ===== -->
+<section class="attempt" id="attempt-3">
+  <header class="attempt__head" data-reveal>
+    <span class="attempt__num">Попытка №3</span>
+    <h2>Показать в моментах</h2>
+    <p>Может, картинки объяснят лучше слов.</p>
+  </header>
+
+  <div class="polaroids">
+    <figure class="polaroid" data-reveal style="--i:0;--rot:-3deg">
+      <div class="polaroid__img empty"><img src="photos/9409.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>мы. в полосочку</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:1;--rot:2deg">
+      <div class="polaroid__img empty"><img src="photos/9410.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>мы. с лицами</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:2;--rot:-1.5deg">
+      <div class="polaroid__img empty"><img src="photos/9411.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>твоя рука, мой подбородок</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:3;--rot:2.5deg">
+      <div class="polaroid__img empty"><img src="photos/9414.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>рука на коленке</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:4;--rot:-2deg">
+      <div class="polaroid__img empty"><img src="photos/9403.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>добыча из автомата</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:5;--rot:1.5deg">
+      <div class="polaroid__img empty"><img src="photos/9404.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>война с пингвинами</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:0;--rot:-3deg">
+      <div class="polaroid__img empty"><img src="photos/9405.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>я выиграл (нет)</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:1;--rot:2deg">
+      <div class="polaroid__img empty"><img src="photos/9413.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>четыре котика на двоих</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:2;--rot:-1.5deg">
+      <div class="polaroid__img empty"><img src="photos/9407.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>собираем</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:3;--rot:2.5deg">
+      <div class="polaroid__img empty"><img src="photos/9406.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>собрали</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:4;--rot:-2deg">
+      <div class="polaroid__img empty"><img src="photos/9408.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>паста тебе, пицца мне</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:5;--rot:1.5deg">
+      <div class="polaroid__img empty"><img src="photos/9412.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>кофе, торт и ты</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:0;--rot:-3deg">
+      <div class="polaroid__img empty"><img src="photos/9418.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>снова паста</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:1;--rot:2deg">
+      <div class="polaroid__img empty"><img src="photos/9397.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>ты чистишь, я снимаю</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:2;--rot:-1.5deg">
+      <div class="polaroid__img empty"><img src="photos/9399.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>стейк по всем правилам</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:3;--rot:2.5deg">
+      <div class="polaroid__img empty"><img src="photos/9401.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>ужин и Капитан Америка</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:4;--rot:-2deg">
+      <div class="polaroid__img empty"><img src="photos/9340.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>киновечер</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:5;--rot:1.5deg">
+      <div class="polaroid__img empty"><img src="photos/9416.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>обнимашки в бордовом</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:0;--rot:-3deg">
+      <div class="polaroid__img empty"><img src="photos/9415.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>ещё обнимашки</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:1;--rot:2deg">
+      <div class="polaroid__img empty"><img src="photos/9417.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>ты меня целуешь</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:2;--rot:-1.5deg">
+      <div class="polaroid__img empty"><img src="photos/9374.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>и ещё раз целуешь</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:3;--rot:2.5deg">
+      <div class="polaroid__img empty"><img src="photos/9419.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>Терренкур, вечер</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:4;--rot:-2deg">
+      <div class="polaroid__img polaroid__img--video"><video src="photos/video.mp4" poster="photos/video-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="видео"></video><span class="polaroid__play" aria-hidden="true">▶</span></div>
+      <figcaption>мороженое у речки</figcaption>
+    </figure>
+    <figure class="polaroid" data-reveal style="--i:5;--rot:1.5deg">
+      <div class="polaroid__img empty"><img src="photos/9420.jpg" alt="" loading="lazy" onload="this.parentElement.classList.remove('empty')"></div>
+      <figcaption>тот самый поцелуй</figcaption>
+    </figure>
+  </div>
+
+  <div class="verdict" data-reveal>
+    <p>Каждая фотка добавляет ещё чуть-чуть. Точнее — ещё одну бесконечность.</p>
+  </div>
+  <div class="verdict"><span class="stamp" data-reveal>Не влезает</span></div>
+</section>
+
+<!-- ===== Попытка 4: любомер ===== -->
+<section class="meter-section" id="attempt-4">
+  <div class="meter-sticky">
+    <div class="meter-head">
+      <div>
+        <span class="attempt__num">Попытка №4</span>
+        <h2>Измерить прибором</h2>
+        <p>Любомер™ · листай, он считает</p>
+      </div>
+      <div class="readout">
+        <b id="meterPct">0%</b>
+        <span id="meterStatus">нравишься</span>
+      </div>
+    </div>
+
+    <div class="meter">
+      <div class="meter__stack">
+        <div class="meter__cap"></div>
+        <div class="meter__tube">
+          <div class="meter__inner"><div class="meter__fill"></div></div>
+          <ul class="meter__scale">
+            <li style="--at:.12">нравишься</li>
+            <li style="--at:.32">очень нравишься</li>
+            <li style="--at:.52">люблю</li>
+            <li style="--at:.72">очень люблю</li>
+            <li style="--at:.92">максимум прибора</li>
+          </ul>
+        </div>
+        <svg class="meter__bulb" aria-hidden="true"><use href="#heart"/></svg>
+      </div>
+    </div>
+
+    <div class="meter-foot">
+      <p>Шкала закончилась. Любовь — нет.</p>
+      <span class="stamp stamp--live">Сломался</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Автомат с записками ===== -->
+<section class="attempt" id="gacha">
+  <header class="attempt__head" data-reveal>
+    <span class="attempt__num">Бонус</span>
+    <h2>Автомат с записками</h2>
+    <p>Как в том центре, только бесплатно и всегда выигрыш.</p>
+  </header>
+
+  <div class="machine" data-reveal>
+    <div class="machine__glass">
+      <div class="machine__balls" aria-hidden="true"></div>
+      <p class="machine__note" id="gachaNote">Нажми кнопку — выпадет записка.</p>
+    </div>
+    <div class="machine__panel">
+      <button class="machine__knob" id="gachaBtn" type="button">
+        <span>Крутить</span>
+      </button>
+      <div class="machine__slot" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Письмо ===== -->
+<section class="attempt" id="letter">
+  <header class="attempt__head" data-reveal>
+    <span class="attempt__num">Без попыток</span>
+    <h2>Просто письмо</h2>
+  </header>
+
+  <div class="letter" data-reveal>
+    <p><span class="her-greet">Любимая</span>,</p>
+    <p>я правда пытался посчитать. Не получилось — и это лучший результат.</p>
+    <p>Потому что то, что я к тебе чувствую, не помещается ни в дни, ни в причины, ни в фотографии, ни в любомер. Оно просто больше.</p>
+    <p>Я люблю тебя утром, когда ты ещё спишь. Днём, когда пишешь «ты где?». И вечером, когда засыпаешь у меня на плече и говоришь, что не спишь.</p>
+    <p>Я люблю тебя больше, чем вчера. И меньше, чем буду завтра.</p>
+    <p>Спасибо, что ты есть. Спасибо, что ты моя.</p>
+    <p class="letter__sign">— <span class="your-name">Равиль</span></p>
+    <svg class="letter__heart" aria-hidden="true"><use href="#heart"/></svg>
+  </div>
+</section>
+
+<!-- ===== Итог ===== -->
+<section class="finale">
+  <div class="finale__card" data-reveal>
+    <svg class="finale__bg finale__bg--1" aria-hidden="true"><use href="#heart"/></svg>
+    <svg class="finale__bg finale__bg--2" aria-hidden="true"><use href="#heart"/></svg>
+    <small>Итого, если коротко:</small>
+    <div class="stars"><canvas id="starsCanvas" aria-hidden="true"></canvas></div>
+    <h2 class="finale__title">Я тебя люблю, <span class="her-greet">Каролина</span>.</h2>
+    <p>Сильнее, чем можно посчитать. Сильнее, чем вчера. И это единственный точный ответ.</p>
+    <button class="btn btn--white" id="loveBtn" type="button">А ты меня? ♥</button>
+    <p class="count" id="loveCount" aria-live="polite"></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  сделано с любовью · для тебя · <span class="year"></span>
+</footer>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb__close" id="lbClose" type="button" aria-label="Закрыть">✕</button>
+  <button class="lb__nav lb__nav--prev" id="lbPrev" type="button" aria-label="Назад">‹</button>
+  <figure class="lb__fig">
+    <img id="lbImg" alt="">
+    <video id="lbVid" hidden controls playsinline></video>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb__nav lb__nav--next" id="lbNext" type="button" aria-label="Вперёд">›</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
