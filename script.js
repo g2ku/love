@@ -22,6 +22,14 @@ if (her) {
 $$('.your-name').forEach(el => (el.textContent = CONFIG.yourName));
 $$('.year').forEach(el => (el.textContent = new Date().getFullYear()));
 
+/* ---------- приветствие по времени суток ---------- */
+(function () {
+  const d = new Date(), h = d.getHours(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  $('#greet').textContent =
+    md >= 1225 ? 'С наступающим' : md <= 107 ? 'С Новым годом' : md === 214 ? 'С Днём влюблённых' :
+    h < 5 ? 'Не спишь' : h < 12 ? 'Доброе утро' : h < 18 ? 'Добрый день' : 'Добрый вечер';
+})();
+
 /* ---------- летающие сердечки на фоне ---------- */
 const sky = $('.sky');
 if (!reduce && sky) {
@@ -375,23 +383,69 @@ addEventListener('pointerdown', e => {
     balls.appendChild(b);
   }
 
+  // какие записки уже выпадали — помним между визитами
+  const KEY = 'love-notes', counter = $('#gachaCount'), capsule = $('.capsule');
+  let got = new Set();
+  try { got = new Set(JSON.parse(localStorage.getItem(KEY) || '[]').filter(i => i in NOTES)); } catch (e) {}
+  const showCount = () => {
+    counter.textContent = got.size >= NOTES.length
+      ? `Все ${NOTES.length} записок твои. Главный приз — я.`
+      : got.size ? `Собрано записок: ${got.size} из ${NOTES.length}` : `Внутри ${NOTES.length} записок. Соберёшь все?`;
+  };
+  showCount();
+
   let bag = [];
   const pull = () => {
-    if (!bag.length) { bag = NOTES.map((_, i) => i); for (let i = bag.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [bag[i], bag[j]] = [bag[j], bag[i]]; } }
-    return NOTES[bag.pop()];
+    if (!bag.length) { bag = NOTES.map((_, i) => i); if (got.size < NOTES.length) bag = bag.filter(i => !got.has(i)); for (let i = bag.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [bag[i], bag[j]] = [bag[j], bag[i]]; } }
+    const i = bag.pop();
+    got.add(i); showCount();
+    try { localStorage.setItem(KEY, JSON.stringify([...got])); } catch (e) {}
+    return NOTES[i];
   };
 
   btn.addEventListener('click', () => {
     if (machine.classList.contains('spin')) return;
-    machine.classList.add('spin'); btn.disabled = true;
+    machine.classList.remove('won'); machine.classList.add('spin'); btn.disabled = true;
+    capsule.style.setProperty('--c', PAL[(Math.random() * PAL.length) | 0]);
     const wait = reduce ? 120 : 850;
     setTimeout(() => {
       note.textContent = pull();
-      machine.classList.remove('spin'); btn.disabled = false;
+      machine.classList.remove('spin'); machine.classList.add('won'); btn.disabled = false;
       btn.querySelector('span').textContent = 'Ещё одну';
       const r = $('.machine__slot').getBoundingClientRect();
       burst(r.left + r.width / 2, r.top + r.height / 2, 14, 0.9, true);
     }, wait);
+  });
+})();
+
+/* ---------- маскот и котики: погладь — ответят ---------- */
+function pettable(el, bubble, lines) {
+  let n = 0, tm = 0;
+  el.addEventListener('click', () => {
+    const r = el.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, 9, 0.7, true);
+    bubble.textContent = lines[n++ % lines.length];
+    el.classList.add('happy', 'petted');
+    clearTimeout(tm); tm = setTimeout(() => el.classList.remove('happy'), 2200);
+  });
+}
+pettable($('#mascot'), $('#mascotSay'), ['ой, щекотно', her ? `привет, ${her}!` : 'привет!', 'я тут из-за тебя', 'внизу есть котики', 'ещё разок?']);
+pettable($('#cats'), $('#catsSay'), ['мур', 'мур-мур', 'за ушком, пожалуйста', 'теперь соседа', 'мы — это вы', 'мррррр']);
+
+/* ---------- письмо в конверте ---------- */
+(function () {
+  const wrap = $('#letter'), env = $('#envelope'), card = $('#letterCard');
+  wrap.classList.add('sealed');
+  env.addEventListener('click', () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open'); env.setAttribute('aria-expanded', 'true');
+    setTimeout(() => {
+      const r = env.getBoundingClientRect();
+      wrap.classList.replace('sealed', 'unsealed');
+      card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+      card.focus({ preventScroll: true });
+      burst(r.left + r.width / 2, r.top + r.height / 2, 26, 1.1);
+    }, reduce ? 0 : 750);
   });
 })();
 

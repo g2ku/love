@@ -119,8 +119,8 @@ main{position:relative;z-index:1}
 /* ===== Попытка 1: цифры ===== */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:900px;margin:0 auto}
 @media(min-width:720px){.stats{grid-template-columns:repeat(4,1fr);gap:18px}}
-.stat{background:var(--card);border-radius:var(--r);padding:24px 10px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden;overflow:clip}
-.stat::after{content:"";position:absolute;right:-22%;bottom:-38%;width:62%;aspect-ratio:1;border-radius:50%;background:var(--tint);opacity:.6}
+.stat{background:var(--card);border-radius:var(--r);padding:24px 10px;text-align:center;box-shadow:var(--shadow);position:relative;isolation:isolate;overflow:hidden;overflow:clip}
+.stat::after{content:"";z-index:-1;position:absolute;right:-22%;bottom:-38%;width:62%;aspect-ratio:1;border-radius:50%;background:var(--tint);opacity:.6}
 .stat b{display:block;position:relative;font-family:var(--display);font-weight:400;font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1;color:var(--rose-deep);font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat span{display:block;position:relative;margin-top:7px;font-weight:700;color:var(--ink-soft);font-size:.95rem}
 
@@ -286,7 +286,20 @@ main{position:relative;z-index:1}
 .machine__knob:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--rose-deep)}
 .machine__knob:active,.machine.spin .machine__knob{transform:translateY(4px);box-shadow:0 2px 0 var(--rose-deep)}
 .machine__knob[disabled]{opacity:.6;cursor:default}
-.machine__slot{flex:1;height:18px;border-radius:9px;background:var(--ink);opacity:.85}
+.machine__slot{flex:1;height:58px;border-radius:16px;background:var(--ink);position:relative;overflow:hidden;overflow:clip;
+  box-shadow:inset 0 8px 14px rgba(0,0,0,.35)}
+.capsule{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;opacity:0;--c:var(--rose);
+  background:radial-gradient(circle at 32% 26%,#fff,transparent 30%),linear-gradient(#fff 48%,rgba(74,32,64,.35) 48% 52%,var(--c) 52%)}
+.machine.won .capsule{opacity:1;animation:capsule .8s cubic-bezier(.3,1.3,.5,1)}
+@keyframes capsule{from{transform:translate(-70px,-60px) rotate(-260deg)}60%{transform:translate(8px,0) rotate(24deg)}to{transform:none}}
+.machine__count{margin:12px 0 2px;text-align:center;font-weight:700;font-size:.92rem;color:var(--ink-soft)}
+/* ушки — автомат тоже котик */
+.machine{position:relative}
+.machine::before,.machine::after{content:"";position:absolute;top:-36px;width:78px;height:62px;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 78 62'%3E%3Cpath fill='%23fff' d='M2 62 9 9Q11 0 19 5L76 46V62Z'/%3E%3Cpath fill='%23FF9DBB' d='M14 50 18 21Q19 16 24 19L56 43Z'/%3E%3C/svg%3E") center/contain no-repeat}
+.machine::before{left:20px}
+.machine::after{right:20px;transform:scaleX(-1)}
+#gacha .attempt__head{margin-bottom:58px}
+.machine.won .machine__note{background:#FFFCF3;border-radius:6px;padding:18px 20px;box-shadow:0 10px 24px rgba(74,32,64,.18);transform:rotate(-1.5deg)}
 
 /* ===== Лайтбокс ===== */
 .lb{position:fixed;inset:0;z-index:70;background:rgba(22,8,20,.97);backdrop-filter:blur(6px);display:grid;
@@ -313,3 +326,109 @@ main{position:relative;z-index:1}
 @media (prefers-reduced-motion: reduce){
   .machine.spin .machine__balls i{animation:none}
 }
+
+/* ===== Реплики ===== */
+.bubble{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,8px) scale(.8);transform-origin:50% 100%;z-index:4;
+  background:#fff;color:var(--ink);font-family:var(--hand);font-size:1.4rem;font-weight:700;line-height:1.1;white-space:nowrap;
+  padding:8px 16px 9px;border-radius:18px;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .35s cubic-bezier(.2,1.5,.4,1)}
+.bubble::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.eyebrow:has(+ .mascot.happy){visibility:hidden}
+.cats:not(.petted) .bubble,.happy .bubble{opacity:1;transform:translate(-50%,0) scale(1)}
+
+button.mascot{position:relative;padding:0;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mascot.happy svg{animation:squish .5s ease 2}
+.mascot__blush{transition:opacity .3s,fill .3s}
+.mascot.happy .mascot__blush{fill:#FFC2D3;opacity:1}
+@keyframes squish{0%,100%{transform:none}35%{transform:scale(1.12,.88) translateY(5px)}70%{transform:scale(.95,1.06)}}
+
+/* ===== Попытка 5: сердце из признаний ===== */
+.lang{--night:#22020F;position:relative;height:520vh;margin:44px 0 24px;background:var(--night);color:#fff}
+/* кружевной край, как у бумажной валентинки */
+.lang::before,.lang::after{content:"";position:absolute;left:0;right:0;height:15px;
+  background:radial-gradient(circle at 15px 15px,var(--night) 14.5px,transparent 15px) 50% 0/30px 15px repeat-x}
+.lang::before{bottom:calc(100% - 1px)}
+.lang::after{top:calc(100% - 1px);transform:scaleY(-1)}
+.lang__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip;--glow:.25}
+.lang__stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.lang__stage canvas:active{cursor:grabbing}
+.lang__glow{position:absolute;inset:0;opacity:var(--glow);
+  background:radial-gradient(70vmax 62vmax at 50% 50%,#F0195C 0%,#B80A45 28%,#7A0430 52%,rgba(60,2,26,.7) 74%,transparent 92%)}
+.lang__fallback{display:none}
+.no-gl .lang__fallback{display:block;position:absolute;left:50%;top:50%;width:min(64vw,46vh);height:min(64vw,46vh);transform:translate(-50%,-50%);fill:var(--rose)}
+.lang__head{background:linear-gradient(rgba(34,2,15,.8) 55%,transparent);position:absolute;left:0;right:0;top:0;padding:26px 20px 44px;text-align:center;pointer-events:none;transition:opacity .5s,transform .5s}
+.lang__head .attempt__num{background:#fff;color:var(--rose-deep)}
+.lang__head h2{font-size:clamp(1.75rem,5vw,2.9rem);line-height:1.1;margin:0 0 6px}
+.lang__head p{margin:0;color:#FFC2D3}
+.is-inside .lang__head,.is-inside .lang__cap{opacity:0}
+.is-inside .lang__head{transform:translateY(-16px)}
+.lang__cap{position:absolute;left:0;right:0;bottom:max(24px,env(safe-area-inset-bottom));text-align:center;pointer-events:none;transition:opacity .5s}
+.lang__cap b,.lang__cap span{display:block;transition:opacity .25s,transform .25s}
+.lang__cap b{font:italic 600 clamp(1.9rem,6vw,2.6rem)/1.25 "Cormorant Infant",Georgia,serif}
+.lang__cap span{color:#FFC2D3;font-weight:700;font-size:.9rem}
+.lang__cap.swap b,.lang__cap.swap span{opacity:0;transform:translateY(5px)}
+.lang__cap em{display:block;font:500 1.25rem/1.2 var(--hand);color:#FFC2D3;margin-top:8px;opacity:0;transition:opacity .5s}
+.is-formed .lang__cap em{opacity:1}
+.lang__end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;
+  pointer-events:none;opacity:0;transform:scale(.86);transition:opacity .6s,transform .9s cubic-bezier(.2,1.2,.3,1);
+  background:radial-gradient(50% 32% at 50% 50%,rgba(60,2,26,.72),transparent)}
+.is-end .lang__end{opacity:1;transform:none}
+.lang__end p{margin:0 0 24px;font-weight:700;font-size:1.15rem}
+.lang__end .lang__name{font:italic 600 clamp(4rem,17vw,9rem)/1 "Cormorant Infant",Georgia,serif;margin:0 0 12px;text-shadow:0 0 40px rgba(255,92,138,.8)}
+.lang__end .stamp{background:rgba(34,2,15,.55);color:#FF9DBB}
+
+/* ===== Стол с письмом: котики и конверт ===== */
+.desk{position:relative;max-width:680px;margin:0 auto;padding-top:20px}
+.cats{position:relative;z-index:2;display:block;width:min(300px,78vw);margin:0 auto -9px;padding:0;border:0;background:none;color:inherit;font:inherit;
+  cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cats svg{display:block;width:100%;height:auto;overflow:visible}
+.cat__fur,.cat__paw{fill:var(--fur)}
+.cat__paw{stroke:var(--line);stroke-width:1.6}
+.cat--a{--fur:#5B3554;--line:#3D1F38;--eye:#fff;--frame:#FFD9A8}
+.cat--b{--fur:#FFF9F4;--line:#D9BFC8;--eye:#4A2040;--frame:#4A2040}
+.cat--b .cat__fur{filter:drop-shadow(0 0 .8px #B98FA3)}
+.cat__ear,.cat__blush{fill:#FF9DBB}
+.cat__blush{opacity:.7}
+.cat__stripe{fill:none;stroke:#4A2040;stroke-width:3.4;stroke-linecap:round}
+.cat__open ellipse{fill:var(--eye)}
+.cat__open circle{fill:#fff}
+.cat--a .cat__open circle{fill:#5B3554}
+.cat__shut{fill:none;stroke:var(--eye);stroke-width:2.6;stroke-linecap:round;opacity:0}
+.cat__glasses{fill:none;stroke:var(--frame);stroke-width:2.2}
+.cat__nose{fill:#FF7FA3}
+.cat__mouth{fill:none;stroke:var(--eye);stroke-width:1.8;stroke-linecap:round}
+.cat{transform-origin:0 124px;animation:sway 4.2s ease-in-out infinite}
+.cat--b{animation-delay:-2.1s}
+.cat__open{transform-origin:0 49px;transform-box:view-box;animation:none}
+.tail{fill:none;stroke-width:8;stroke-linecap:round}
+.tail--a{stroke:#5B3554}
+.tail--b{stroke:#FFF9F4;filter:drop-shadow(0 0 .8px #B98FA3)}
+.cats.happy .cat__open{opacity:0}
+.cats.happy .cat__shut{opacity:1}
+.cats.happy .cat--a{animation:leanA .5s ease forwards}
+.cats.happy .cat--b{animation:leanB .5s ease forwards}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes leanA{to{transform:rotate(6deg)}}
+@keyframes leanB{to{transform:rotate(-6deg)}}
+
+.envelope{display:none;position:relative;width:min(420px,100%);aspect-ratio:1.5;margin:0 auto;padding:0;border:0;border-radius:14px;cursor:pointer;
+  background:#F7A9BF;box-shadow:0 22px 50px rgba(74,32,64,.18);perspective:900px;font:inherit;color:var(--ink);
+  transition:transform .3s cubic-bezier(.2,1.4,.4,1);-webkit-tap-highlight-color:transparent}
+.sealed .envelope{display:block}
+.sealed .letter{display:none}
+.envelope:hover{transform:translateY(-4px) rotate(-.6deg)}
+.envelope__pocket{position:absolute;inset:0;border-radius:14px;background:
+  linear-gradient(to top right,#FFD3DF 50%,transparent 50.3%) left/50.2% 100% no-repeat,
+  linear-gradient(to top left,#FFD3DF 50%,transparent 50.3%) right/50.2% 100% no-repeat;
+  clip-path:inset(0 round 14px)}
+.envelope__flap{position:absolute;z-index:1;left:0;right:0;top:0;height:60%;background:#FF9DBB;clip-path:path("M0 0Z");
+  clip-path:polygon(0 0,100% 0,53% 96%,50% 100%,47% 96%);border-radius:14px 14px 0 0;transform-origin:top;transition:transform .6s ease}
+.envelope__seal{position:absolute;z-index:2;left:50%;top:58%;width:64px;height:64px;margin:-34px 0 0 -32px;fill:var(--rose-deep);
+  filter:drop-shadow(0 4px 6px rgba(120,20,60,.4));animation:pulse 1.4s ease-in-out infinite;transition:opacity .3s}
+.envelope__to{position:absolute;z-index:2;left:0;right:0;bottom:7%;font-family:var(--hand);font-weight:700;font-size:1.6rem}
+.envelope.open .envelope__flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .envelope__seal{opacity:0;animation:none}
+.letter:focus{outline:none}
+.desk .letter::before{display:none}   /* скотч не нужен — письмо держат котики */
+.unsealed .letter[data-reveal]{transform:perspective(900px) rotateX(-55deg) translateY(-40px) scale(.8);transform-origin:top}
+.unsealed .letter[data-reveal].in{transform:rotate(-1deg)}

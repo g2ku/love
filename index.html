@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Для тебя ♥</title>
+<meta name="description" content="Попытка посчитать, насколько сильно я тебя люблю.">
+<meta property="og:title" content="Насколько сильно я тебя люблю?">
+<meta property="og:description" content="Я попробовал посчитать. Открой.">
 <meta name="theme-color" content="#FFF3F6">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&family=Cormorant+Infant:ital,wght@1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,10 +30,11 @@
 
 <!-- ===== Обложка ===== -->
 <header class="hero">
-  <p class="eyebrow">Для тебя<span class="her-wrap">, <span class="her-name"></span></span></p>
+  <p class="eyebrow"><span id="greet">Для тебя</span><span class="her-wrap">, <span class="her-name"></span></span></p>
 
-  <div class="mascot" aria-hidden="true">
-    <svg viewBox="0 0 120 110">
+  <button class="mascot" id="mascot" type="button" aria-label="Погладить сердечко">
+    <span class="bubble" id="mascotSay" aria-live="polite"></span>
+    <svg viewBox="0 0 120 110" aria-hidden="true">
       <path class="mascot__body" d="M60 104 C 36 88, 6 68, 6 40 C 6 22, 20 9, 36 9 C 46 9, 55 15, 60 24 C 65 15, 74 9, 84 9 C 100 9, 114 22, 114 40 C 114 68, 84 88, 60 104 Z"/>
       <ellipse class="mascot__gloss" cx="28" cy="32" rx="8" ry="4.5" transform="rotate(-35 28 32)"/>
       <ellipse class="mascot__blush" cx="31" cy="62" rx="6.5" ry="3.5"/>
@@ -45,7 +49,7 @@
       </g>
       <path class="mascot__mouth" d="M51 63 Q60 72 69 63"/>
     </svg>
-  </div>
+  </button>
 
   <h1 class="hero__title">
     <span class="w" style="--i:0">Насколько</span>
@@ -67,6 +71,7 @@
       <i>больше, чем звёзд на небе</i><svg><use href="#heart"/></svg>
       <i>больше, чем лего-котиков на полке</i><svg><use href="#heart"/></svg>
       <i>больше, чем игрушек из автомата</i><svg><use href="#heart"/></svg>
+      <i>больше, чем языков на свете</i><svg><use href="#heart"/></svg>
       <i>больше, чем вчера</i><svg><use href="#heart"/></svg>
       <i>меньше, чем завтра</i><svg><use href="#heart"/></svg>
     </span>
@@ -75,6 +80,7 @@
       <i>больше, чем звёзд на небе</i><svg><use href="#heart"/></svg>
       <i>больше, чем лего-котиков на полке</i><svg><use href="#heart"/></svg>
       <i>больше, чем игрушек из автомата</i><svg><use href="#heart"/></svg>
+      <i>больше, чем языков на свете</i><svg><use href="#heart"/></svg>
       <i>больше, чем вчера</i><svg><use href="#heart"/></svg>
       <i>меньше, чем завтра</i><svg><use href="#heart"/></svg>
     </span>
@@ -282,6 +288,33 @@
   </div>
 </section>
 
+<!-- ===== Попытка 5: сердце из признаний (heart.js) ===== -->
+<section class="lang" id="attempt-5">
+  <div class="lang__stage">
+    <div class="lang__glow" aria-hidden="true"></div>
+    <canvas id="langCanvas" aria-hidden="true"></canvas>
+    <svg class="lang__fallback" aria-hidden="true"><use href="#heart"/></svg>
+
+    <header class="lang__head">
+      <span class="attempt__num">Попытка №5</span>
+      <h2>Сказать на всех языках</h2>
+      <p>Выучил, как это звучит на <span id="langCount">44</span></p>
+    </header>
+
+    <div class="lang__cap" aria-hidden="true">
+      <b id="langText">Я тебя люблю</b>
+      <span id="langName">русский</span>
+      <em>покрути сердце пальцем</em>
+    </div>
+
+    <div class="lang__end">
+      <p class="lang__name"><span class="her-greet">Любимая</span></p>
+      <p>На каждом из них это значит «ты».</p>
+      <span class="stamp">Слова кончились</span>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Автомат с записками ===== -->
 <section class="attempt" id="gacha">
   <header class="attempt__head" data-reveal>
@@ -293,14 +326,15 @@
   <div class="machine" data-reveal>
     <div class="machine__glass">
       <div class="machine__balls" aria-hidden="true"></div>
-      <p class="machine__note" id="gachaNote">Нажми кнопку — выпадет записка.</p>
+      <p class="machine__note" id="gachaNote" aria-live="polite">Нажми кнопку — выпадет записка.</p>
     </div>
     <div class="machine__panel">
       <button class="machine__knob" id="gachaBtn" type="button">
         <span>Крутить</span>
       </button>
-      <div class="machine__slot" aria-hidden="true"></div>
+      <div class="machine__slot" aria-hidden="true"><i class="capsule"></i></div>
     </div>
+    <p class="machine__count" id="gachaCount"></p>
   </div>
 </section>
 
@@ -311,7 +345,49 @@
     <h2>Просто письмо</h2>
   </header>
 
-  <div class="letter" data-reveal>
+  <div class="desk">
+    <button class="cats" id="cats" type="button" aria-label="Погладить котиков">
+      <span class="bubble" id="catsSay" aria-live="polite">погладь нас</span>
+      <svg viewBox="0 0 260 130" aria-hidden="true">
+        <path class="tail tail--a" d="M96 118C124 116 130 104 130 92C108 76 104 62 111 54C119 46 128 52 130 62"/>
+        <path class="tail tail--b" d="M164 118C136 116 130 104 130 92C152 76 156 62 149 54C141 46 132 52 130 62"/>
+      <g transform="translate(62 0)"><g class="cat cat--a">
+        <path class="cat__fur" d="M-32 124C-34 92-22 74 0 74S34 92 32 124Z"/>
+        <path class="cat__fur" d="M-31 40L-29 10Q-28 6-24 9L-8 23H8L24 9Q28 6 29 10L31 40Z"/>
+        <path class="cat__ear" d="M-25 28L-24 16L-14 24ZM25 28L24 16L14 24Z"/>
+        <ellipse class="cat__fur" cx="0" cy="50" rx="35" ry="29"/>
+        
+        <g class="cat__open"><ellipse cx="-14" cy="49" rx="4" ry="5.5"/><ellipse cx="14" cy="49" rx="4" ry="5.5"/><circle cx="-12.5" cy="47" r="1.5"/><circle cx="15.5" cy="47" r="1.5"/></g>
+        <path class="cat__shut" d="M-19 51q5-6 10 0M9 51q5-6 10 0"/>
+        <path class="cat__glasses" d="M-25 49a11 11 0 1 0 22 0a11 11 0 1 0-22 0M3 49a11 11 0 1 0 22 0a11 11 0 1 0-22 0M-3 47q3-3 6 0"/>
+        <ellipse class="cat__blush" cx="-22" cy="64" rx="5" ry="3"/><ellipse class="cat__blush" cx="22" cy="64" rx="5" ry="3"/>
+        <path class="cat__nose" d="M-3 60h6l-3 3.5Z"/><path class="cat__mouth" d="M-7 65q3.5 4 7-1q3.5 5 7 1"/>
+        <rect class="cat__paw" x="-22" y="113" width="17" height="15" rx="7.5"/><rect class="cat__paw" x="5" y="113" width="17" height="15" rx="7.5"/>
+      </g></g>
+      <g transform="translate(198 0)"><g class="cat cat--b">
+        <path class="cat__fur" d="M-32 124C-34 92-22 74 0 74S34 92 32 124Z"/>
+        <path class="cat__fur" d="M-31 40L-29 10Q-28 6-24 9L-8 23H8L24 9Q28 6 29 10L31 40Z"/>
+        <path class="cat__ear" d="M-25 28L-24 16L-14 24ZM25 28L24 16L14 24Z"/>
+        <ellipse class="cat__fur" cx="0" cy="50" rx="35" ry="29"/>
+        <path class="cat__stripe" d="M-8 25v9M0 23v12M8 25v9M-32 48h8M-31 56h7M32 48h-8M31 56h-7"/>
+        <g class="cat__open"><ellipse cx="-14" cy="49" rx="4" ry="5.5"/><ellipse cx="14" cy="49" rx="4" ry="5.5"/><circle cx="-12.5" cy="47" r="1.5"/><circle cx="15.5" cy="47" r="1.5"/></g>
+        <path class="cat__shut" d="M-19 51q5-6 10 0M9 51q5-6 10 0"/>
+        <path class="cat__glasses" d="M-25 49a11 11 0 1 0 22 0a11 11 0 1 0-22 0M3 49a11 11 0 1 0 22 0a11 11 0 1 0-22 0M-3 47q3-3 6 0"/>
+        <ellipse class="cat__blush" cx="-22" cy="64" rx="5" ry="3"/><ellipse class="cat__blush" cx="22" cy="64" rx="5" ry="3"/>
+        <path class="cat__nose" d="M-3 60h6l-3 3.5Z"/><path class="cat__mouth" d="M-7 65q3.5 4 7-1q3.5 5 7 1"/>
+        <rect class="cat__paw" x="-22" y="113" width="17" height="15" rx="7.5"/><rect class="cat__paw" x="5" y="113" width="17" height="15" rx="7.5"/>
+      </g></g>
+      </svg>
+    </button>
+
+    <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="letterCard">
+      <span class="envelope__flap" aria-hidden="true"></span>
+      <span class="envelope__pocket" aria-hidden="true"></span>
+      <svg class="envelope__seal" aria-hidden="true"><use href="#heart"/></svg>
+      <span class="envelope__to">Открыть письмо</span>
+    </button>
+
+  <div class="letter" id="letterCard" data-reveal tabindex="-1">
     <p><span class="her-greet">Любимая</span>,</p>
     <p>я правда пытался посчитать. Не получилось — и это лучший результат.</p>
     <p>Потому что то, что я к тебе чувствую, не помещается ни в дни, ни в причины, ни в фотографии, ни в любомер. Оно просто больше.</p>
@@ -320,6 +396,7 @@
     <p>Спасибо, что ты есть. Спасибо, что ты моя.</p>
     <p class="letter__sign">— <span class="your-name">Равиль</span></p>
     <svg class="letter__heart" aria-hidden="true"><use href="#heart"/></svg>
+  </div>
   </div>
 </section>
 
@@ -355,5 +432,6 @@
 </div>
 
 <script src="script.js"></script>
+<script src="heart.js"></script>
 </body>
 </html>
